@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Munkebotn — Trail Mix</title>
+<style>
+:root{--ink:#0d0a12;--panel:#16121c;--panel-hi:#221a28;--edge:#4a3a2a;
+--edge-hi:#6b5438;--gold:#d4a758;--cream:#e8dcc0;--dim:#9a8a76;--red:#c74a3c;
+--green:#6aa84a;--blue:#4a8ac7;--purple:#9a6ac7;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--cream);
+font:15px/1.65 ui-monospace,"SFMono-Regular","Cascadia Mono",Menlo,Consolas,monospace;
+padding:0 1rem;max-width:42rem;margin-inline:auto;
+background-image:radial-gradient(circle at 50% 0,#1a1424 0,var(--ink) 70%);
+background-attachment:fixed;}
+img{image-rendering:pixelated;image-rendering:crisp-edges;}
+.chapter{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
+color:var(--gold);margin:0;}
+h1{font-size:1.5rem;line-height:1.15;margin:.4rem 0 .2rem;color:var(--cream);
+letter-spacing:.02em;}
+.role{color:var(--dim);margin:0 0 1.25rem;font-size:.82rem;}
+.entry{background:var(--panel);border:2px solid var(--edge);
+border-left-width:5px;padding:.9rem 1rem;margin:0 0 1rem;}
+.entry.documented{border-left-color:var(--green);}
+.entry.imagined{border-left-color:var(--purple);}
+.entry.unverified{border-left-color:var(--red);}
+.entry header{display:flex;justify-content:space-between;gap:1rem;
+font-size:.62rem;letter-spacing:.16em;color:var(--dim);}
+.entry h3{font-size:.98rem;margin:.55rem 0 .5rem;color:var(--gold);}
+.entry p{margin:.5rem 0;}
+.no{color:var(--dim);font-size:.86rem;}
+.source{font-size:.72rem;color:var(--dim);}
+.source a{color:var(--dim);}
+.research{font-size:.75rem;line-height:1.6;color:var(--red);letter-spacing:.02em;}
+.attest{font-size:.75rem;line-height:1.6;color:var(--purple);}
+.attest.ok{color:var(--green);}
+.care{font-size:.78rem;color:var(--dim);}
+details.story{margin:0 0 1rem;}
+details.story>summary{cursor:pointer;font-size:.72rem;letter-spacing:.14em;
+text-transform:uppercase;color:var(--purple);padding:.85rem 1rem;
+background:var(--panel-hi);border:2px dashed var(--purple);list-style:none;}
+details.story>summary::-webkit-details-marker{display:none}
+details[open]>summary{border-bottom-width:0;}
+hr{border:0;border-top:2px solid var(--edge);margin:1.5rem 0;}
+.next{display:block;padding:.9rem 1rem;background:var(--panel);
+border:2px solid var(--edge-hi);color:var(--cream);text-decoration:none;
+font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;}
+.next:hover{background:var(--panel-hi);border-color:var(--gold);}
+.next b{display:block;font-size:1.05rem;color:var(--gold);letter-spacing:0;
+text-transform:none;margin-top:.3rem;}
+footer{margin-top:2rem;font-size:.68rem;color:var(--dim);line-height:1.8;}
+footer a{color:var(--gold);}
+/* The game's panel chrome. A scan should land inside Trail Mix, not on a
+   webpage about it — same frame, same brand line, same footer strip. */
+.shell{border:3px solid var(--edge);background:var(--panel);
+box-shadow:0 30px 90px rgba(0,0,0,.5);margin:1rem 0 2rem;}
+.shell-top{display:flex;justify-content:space-between;gap:1rem;
+padding:.7rem 1rem;border-bottom:2px solid var(--edge);font-size:.6rem;
+letter-spacing:.2em;color:var(--gold);text-transform:uppercase;}
+.shell-top a{color:var(--dim);text-decoration:none;}
+.shell-top a:hover{color:var(--gold);}
+.shell-body{padding:1.1rem 1rem 1.3rem;}
+.shell-cap{border-top:2px solid var(--edge);padding:.65rem 1rem;
+display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font-size:.56rem;
+letter-spacing:.14em;color:var(--dim);text-transform:uppercase;}
+.saved{font-size:.68rem;color:var(--green);letter-spacing:.14em;
+text-transform:uppercase;margin:0 0 .4rem;}
+.offline{font-size:.62rem;color:var(--dim);letter-spacing:.12em;
+text-transform:uppercase;margin:0 0 1rem;min-height:.9rem;}
+.banner{width:100%;height:auto;display:block;border:2px solid var(--edge);
+margin:0 0 .6rem;}
+.banner-note{font-size:.62rem;color:var(--dim);margin:0 0 1.25rem;
+letter-spacing:.08em;text-transform:uppercase;}
+.portrait{float:right;width:6rem;height:auto;margin:0 0 .5rem .85rem;
+border:2px solid var(--edge);}
+.entry.imagined::after{content:"";display:block;clear:both;}
+</style>
+</head><body>
+<div class="shell">
+  <div class="shell-top">
+    <span>Mount Media &times; Preem Cast</span>
+    <a href="/trail-mix-v2.html">&#9636; Play&nbsp;&rarr;</a>
+  </div>
+  <div class="shell-body">
+<p class="chapter">Chapter 2 · THRESHOLD</p>
+<h1>Munkebotn</h1>
+<p class="role">The old valley the route already walked through, now a place in its own right</p>
+
+<p class="saved" id="saved"></p>
+<p class="offline" id="offline"></p>
+<article class="entry unverified">
+  <header><span class="tier">RECORD</span><span class="era"></span></header>
+  <h3>Gunnhildarå and the old city boundary</h3>
+  <p class="research">RESEARCH REQUIRED — this entry has no verified source, so it
+  shows no facts. Queue: munkebotn_munken</p>
+</article>
+<article class="entry unverified">
+  <header><span class="tier">RECORD</span><span class="era"></span></header>
+  <h3>Monastery grazing</h3>
+  <p class="research">RESEARCH REQUIRED — this entry has no verified source, so it
+  shows no facts. Queue: munkebotn_munken</p>
+</article>
+<details class="story"><summary>A story grew here — open it after the record</summary>
+<article class="entry imagined">
+  <header><span class="tier">STORY</span><span class="era">interpretation</span></header>
+  <h3>The Monk</h3>
+  
+  <p class="attest">Not attested at this location — Mount Media interpretation.</p>
+  <p>A rock shape in the old valley that, in the right light, tips into looking like a kneeling figure. Bergen byleksikon records a real local legend attached to it — a hooded monk, a confession, the stream called Gunnhildarå running past. The game never confirms the shape is anything but stone. Encountered by stopping at the right point and letting the light do the work, never by searching for it.</p>
+  <p class="care">The one being on this route with a documented local legend behind it, not only Mount Media's own reading — still shown as unverified until a human confirms the source (see data/sources.json's munkebotn_munken), same bar as everything else here.</p>
+  <p class="research">RESEARCH REQUIRED — the tradition itself is not yet sourced, so no folk material is shown.</p>
+</article>
+</details>
+<hr>
+<a class="next" href="../sandviksbatteriet/">Next stop →<b>Sandviksbatteriet</b></a>
+<footer>Trail Mix — Mount Media × Preem Cast ·
+<a href="../../trail-mix-v2.html">play the game</a> ·
+this page works offline and makes no external requests</footer>
+  </div>
+  <div class="shell-cap">
+    <span>Fl&oslash;yen Trail &middot; Bergen, Norway</span>
+    <span>We don't chase summits. We chase moments that stay.</span>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY='trailmix.archive.v1', stop="munkebotn", ids=["munkebotn_boundary", "munkebotn_monastery"];
+  var a;
+  try{ a=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ a={}; }
+  a.entries=a.entries||[]; a.scanned=a.scanned||{}; a.walks=a.walks||0;
+  var added=0;
+  ids.forEach(function(id){ if(a.entries.indexOf(id)<0){ a.entries.push(id); added++; } });
+  if(!a.scanned[stop]) a.scanned[stop]=new Date().toISOString();
+  try{ localStorage.setItem(KEY,JSON.stringify(a)); }catch(e){}
+  var n=document.getElementById('saved');
+  if(n) n.textContent = added
+    ? added+' new entr'+(added===1?'y':'ies')+' added to your Trail Archive'
+    : 'Already in your Trail Archive';
+})();
+
+if('serviceWorker' in navigator){
+  addEventListener('load',function(){
+    navigator.serviceWorker.register('/trail/sw.js',{scope:'/trail/'})
+      .then(function(){
+        var n=document.getElementById('offline');
+        if(n) n.textContent='Saved for offline — the rest of the trail works without signal';
+      }).catch(function(){});
+  });
+}
+</script>
+</body></html>
