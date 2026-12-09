@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Performing the Synthetic Self: Aleksandra A.I. · Mount Media</title>
+<meta name="theme-color" content="#05070b">
+<link rel="stylesheet" href="../shared/css/article.css">
+<style>
+  :root { --bg: #05070b; --text: #e4e9f0; --muted: #93a3b8; --accent: #8fd0ff; --warm: #ffb45a; --fine: #6f7d90; --violet: #c7b3ff; }
+  body { background: radial-gradient(120% 80% at 50% 110%, #140d07 0%, #05070b 55%) fixed; }
+  section > .kicker, figcaption, dl.record dt, .tag, .profile, .hint, .legend { font-family: var(--mono); letter-spacing: .06em; }
+  section > .kicker { font-size: .78rem; color: var(--accent); }
+  .hero { position: relative; overflow: hidden; }
+  .hero .bg { position: absolute; inset: 0; background: url("media/synthetic_lover.jpg") center 30% / cover no-repeat; opacity: .42; }
+  .hero .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,7,11,.2), rgba(5,7,11,.55) 60%, #05070b); }
+  .hero > div:not(.bg) { position: relative; }
+  .hero h1 { font-style: italic; font-weight: 400; font-size: clamp(2.3rem, 6vw, 4.4rem); max-width: 17ch; margin: 0 auto; }
+  .hero .subtitle { font-style: normal; font-size: clamp(1.05rem, 2.4vw, 1.4rem); color: var(--text); margin-top: 1rem; }
+  .profile { font-size: .8rem; color: var(--muted); margin-top: 2rem; line-height: 1.9; }
+  .profile a { color: var(--accent); }
+
+  .tag { display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .18em; margin: 2rem 0 .4rem; }
+  .obs, .hyp, .lit, .rep { padding-left: 1rem; border-left: 1px solid; }
+  .obs { border-color: rgba(255,180,90,.45); } .obs .tag { color: var(--warm); }
+  .rep { border-color: rgba(255,180,90,.25); border-left-style: dashed; } .rep .tag { color: #d9a66a; }
+  .hyp { border-color: rgba(199,179,255,.45); } .hyp .tag { color: var(--violet); }
+  .lit { border-color: rgba(143,208,255,.45); } .lit .tag { color: var(--accent); }
+  .legend { font-size: .78rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin: 1rem 0 0; }
+  .legend span::before { content: ""; display: inline-block; width: .7rem; height: 1px; margin-right: .5rem; vertical-align: middle; background: currentColor; }
+  .legend .o { color: var(--warm); } .legend .r { color: #d9a66a; } .legend .h { color: var(--violet); } .legend .l { color: var(--accent); }
+  
+  .art, .q { padding-left: 1rem; border-left: 1px solid; }
+  .art { border-color: rgba(228,233,240,.35); } .art .tag { color: var(--text); }
+  .q { border-color: rgba(199,179,255,.3); border-left-style: dotted; } .q .tag { color: var(--violet); }
+  .legend .a { color: var(--text); } .legend .qq { color: var(--violet); }
+  blockquote.lyric { margin: 1.2rem 0; padding: 0 0 0 1rem; font-style: italic; font-size: 1.15rem; line-height: 1.55; white-space: pre-line; }
+  blockquote.lyric cite { display: block; font: .74rem var(--mono); font-style: normal; color: var(--muted); margin-top: .5rem; white-space: normal; }
+  .then-now { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.6rem; }
+  @media (max-width: 680px) { .then-now { grid-template-columns: 1fr; } }
+  .propositions p.prop { font-style: italic; font-size: clamp(1.35rem, 3vw, 1.8rem); line-height: 1.3; margin: 2.2rem 0 .6rem; color: var(--accent); }
+  figure.strip img { display: block; width: 100%; height: auto; }
+
+  figure.record { cursor: pointer; outline-offset: 4px; }
+  figure.record .frame { position: relative; overflow: hidden; background: #000; }
+  figure.record img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  figure.record .synthetic-layer { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+  figure.record figcaption, .records figcaption { font-size: .74rem; line-height: 1.6; }
+  figure.record figcaption b { font-weight: 400; color: var(--accent); }
+  .records { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .records figure { margin: 0; } .records .frame { aspect-ratio: 3 / 4; }
+  .records figcaption { padding: .5rem .6rem 0 0; }
+  @media (max-width: 680px) { .records { grid-template-columns: 1fr 1fr; } }
+  .hint { font-size: .76rem; color: var(--muted); text-align: center; }
+
+  
+  .threshold { position: relative; height: 72vh; min-height: 22rem; margin: 10vh 0 0; display: grid; place-items: end center; overflow: hidden; }
+  .threshold img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; }
+  .threshold::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--bg) 0%, transparent 30%, transparent 60%, var(--bg) 100%); }
+  .threshold p { position: relative; z-index: 1; font-style: italic; font-size: clamp(1.4rem, 3.4vw, 2.2rem); text-align: center; max-width: 30ch; padding: 0 1.4rem 8vh; text-shadow: 0 0 20px #000; }
+  .threshold p cite { display: block; font: .8rem var(--mono); color: var(--muted); margin-top: .8rem; font-style: normal; }
+
+  
+  .works { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  @media (max-width: 680px) { .works { grid-template-columns: 1fr; } }
+  .work { position: relative; }
+  .yt { position: relative; aspect-ratio: 16 / 9; background: #000; }
+  .yt img, .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+  .yt button { position: absolute; inset: 0; width: 100%; background: linear-gradient(0deg, rgba(5,7,11,.75), transparent 55%); border: 0; color: var(--text); font: italic 1.25rem var(--serif); text-align: left; padding: 0 1rem 1rem; display: flex; align-items: flex-end; cursor: pointer; }
+  .yt button span { text-decoration: underline; text-underline-offset: .25em; }
+  .yt .held-note { position: absolute; inset: auto 0 0 0; margin: 0; padding: 2rem 1rem 1rem; background: linear-gradient(0deg, rgba(5,7,11,.85), transparent); font: .74rem var(--mono); color: var(--muted); }
+  .work figcaption { padding: .5rem 1rem 1.2rem 0; }
+
+  .geo { width: 100%; height: min(62vh, 30rem); display: block; cursor: crosshair; }
+  .geo-list { font: .8rem var(--mono); color: var(--muted); columns: 2; padding-left: 1rem; }
+  table.kinds { width: 100%; border-collapse: collapse; font-size: 1rem; margin: 1.4rem 0; }
+  table.kinds th, table.kinds td { text-align: left; padding: .45rem .6rem .45rem 0; vertical-align: top; border-bottom: 1px solid rgba(147,163,184,.2); }
+  table.kinds th { font: .72rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 400; }
+  figure.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.measures { font-size: .92rem; min-width: 46rem; }
+  table.measures caption { text-align: left; margin-bottom: .4rem; }
+  .open-q { text-align: center; font-style: italic; font-size: clamp(1.3rem, 3vw, 1.7rem); line-height: 1.4; margin: 2.6rem auto; max-width: 30rem; color: var(--accent); }
+  ol.questions { padding-left: 1.3rem; } ol.questions li { margin-bottom: .8rem; }
+  ul.plain { padding-left: 1.1rem; } ul.plain li { margin-bottom: .5rem; }
+  figure.bars { margin: 2.2rem 0; }
+  figure.bars ol { list-style: none; margin: 0; padding: 0; }
+  figure.bars li { display: grid; grid-template-columns: minmax(9rem, 15rem) 1fr; gap: .9rem; align-items: center; padding: .32rem 0; }
+  figure.bars .name { color: var(--text); font-size: 1rem; line-height: 1.25; }
+  figure.bars .track { display: flex; align-items: center; gap: .6rem; }
+  figure.bars .bar { height: 12px; background: var(--fine); border-radius: 0 4px 4px 0; min-width: 2px; transition: filter .2s; }
+  figure.bars li.her .bar { background: var(--accent); }
+  figure.bars li:hover .bar { filter: brightness(1.25); }
+  figure.bars .val { font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+  figure.bars li.her .val { color: var(--text); }
+  @media (max-width: 560px) { figure.bars li { grid-template-columns: 1fr; gap: .25rem; } }
+  
+  .strands { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin: 1.4rem 0 .4rem; }
+  .strands button { background: none; border: 0; padding: .35rem 0; min-height: 44px; font: italic 1.05rem var(--serif, Georgia, serif); color: var(--muted); text-decoration: underline; text-underline-offset: .3em; text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); cursor: pointer; }
+  .strands button[aria-pressed="true"] { color: var(--accent); text-decoration-color: var(--accent); }
+  .strands button:focus-visible, figure.relations .node:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+  ol.strand-line li { transition: opacity .6s ease, filter .6s ease; }
+  ol.strand-line.filtered li:not(.on) { opacity: .22; filter: blur(.4px); }
+  ol.strand-line.filtered li.on time { color: var(--accent); }
+  figure.terms .name { font-style: italic; }
+  figure.relations .rel-stage { position: relative; aspect-ratio: 600 / 340; max-width: 46rem; margin: 0 auto; }
+  figure.relations svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  figure.relations line { stroke: color-mix(in srgb, var(--accent) 45%, transparent); stroke-width: 1.2; vector-effect: non-scaling-stroke; transition: stroke .5s, opacity .5s; }
+  figure.relations line.faint { stroke-dasharray: 3 5; } 
+  figure.relations .rel-stage.picked line { opacity: .18; }
+  figure.relations .rel-stage.picked line.lit { opacity: 1; stroke: var(--accent); }
+  figure.relations .node { position: absolute; transform: translate(-50%, -50%); min-height: 44px; padding: .4rem .9rem; background: color-mix(in srgb, var(--bg, #05070d) 82%, transparent); border: 1px solid rgba(255,255,255,.18); border-radius: 2px; color: var(--text); font: italic 1.05rem var(--serif, Georgia, serif); cursor: pointer; }
+  figure.relations .node.faint { color: var(--muted); border-style: dashed; border-color: rgba(255,255,255,.1); }
+  figure.relations .node[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+  figure.relations .rel-line { min-height: 3.2em; text-align: center; font-style: italic; color: var(--text); max-width: 34rem; margin: 1rem auto .4rem; }
+  details.research .research-body::after { content: ""; position: absolute; left: -2px; top: .9rem; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); box-shadow: 0 6rem 0 -1px color-mix(in srgb, var(--accent) 60%, transparent), 0 12rem 0 -1.5px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .research-body figure.wide { width: auto; max-width: 100%; margin-left: 0; margin-right: 0; overflow-x: auto; }
+  .research-body table.measures { min-width: 40rem; }
+  @media (max-width: 560px) { figure.relations .node { font-size: .92rem; padding: .3rem .6rem; } }
+  
+  .tag .kind { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .tag.kind-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+  body.layers .tag .kind, body.review .tag .kind, body.layers .tag.kind-only, body.review .tag.kind-only { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
+  body.layers .tag.kind-only, body.review .tag.kind-only { margin: 2rem 0 .4rem; }
+  .obs > p:first-of-type, .rep > p:first-of-type, .hyp > p:first-of-type, .lit > p:first-of-type, .art > p:first-of-type, .q > p:first-of-type { margin-top: 1.6rem; }
+  button.layers-toggle { background: none; border: 0; padding: .35rem 0; min-height: 44px; font: italic 1rem var(--serif, Georgia, serif); color: var(--muted); text-decoration: underline; text-underline-offset: .3em; cursor: pointer; }
+  button.layers-toggle[aria-pressed="true"] { color: var(--accent); }
+  
+  p.attribution { font-size: .84em; line-height: 1.7; color: var(--muted); }
+  #opening { padding-top: 16vh; }
+</style>
+<link rel="stylesheet" href="reading.css">
+<link rel="stylesheet" href="two-levels.css">
+</head>
+
+<body>
+<a class="skip" href="#article">Skip to the article</a>
+<canvas id="engine" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <div class="bg" aria-hidden="true"></div>
+  <div>
+    <h1 data-particles><span class="ink">Performing the Synthetic Self</span></h1>
+    <p class="subtitle">Aleksandra A.I., Queer Visibility and Human–AI Co-creation</p>
+    <p class="profile">
+      An ongoing practice-based research project by Mount Media, October 2026–present<br>
+      <a href="https://www.instagram.com/xxalexxandra.ai/">@xxalexxandra.ai</a> · written 5 to 9 December 2026 · published <time datetime="2026-12-09">9 December 2026</time> · updated <time datetime="2026-12-10">10 December 2026</time>
+    </p>
+    <a class="cue" href="#meet">Meet Aleksandra</a>
+  </div>
+</header>
+
+<main id="article">
+
+<section id="opening" data-mood="synthetic" aria-label="Research question">
+  <div class="rq-lead reveal"><span class="rq-label">Research question</span><p class="rq">Can synthetic personas function as protective intermediaries through which human–AI creators negotiate artistic vulnerability and social stigma?</p></div>
+  <p class="reveal">Aleksandra is synthetic. Her pictures and video are AI-generated, her account carries Instagram's AI-content label, and every decision about her is mine.</p>
+</section>
+
+<nav class="contents" aria-label="In this essay">
+  <ol>
+    <li><a href="#meet">Meet Aleksandra</a></li>
+    <li><a href="#mirror">Correcting the mirror</a></li>
+    <li><a href="#conversations">Two conversations</a></li>
+    <li><a href="#listening">Who is listening?</a></li>
+    <li><a href="#music">Recomposing cultural memory</a></li>
+    <li><a href="#lived">Lived Experience as Archive</a></li>
+  </ol>
+  <p class="research-view"><a href="#references">References</a></p>
+</nav>
+
+<section id="meet" data-mood="synthetic" aria-labelledby="meet-h">
+  <span class="kicker">01</span>
+  <h2 id="meet-h" data-particles><span class="ink">Meet Aleksandra</span></h2>
+  <p class="reveal">On 22 October 2026 I opened an Instagram account for Aleksandra, a fictional Norwegian lesbian influencer. She hikes, codes, writes, reads research, lifts kettlebells and plays Fortnite. Much of her is borrowed from my own life, then shifted far enough that she is someone else.</p>
+  <p class="hint reveal">Touch or hover over a record to see the synthetic layer under the picture.</p>
+  <div class="records reveal">
+    <figure class="record"><div class="frame"><img src="media/headlamp_trail.jpg" alt="Selfie of Aleksandra with a headlamp on a dark forest trail between mossy rocks. Text on the image: 'Apparently, less screen time also means losing daylight.'" loading="lazy" decoding="async"></div><figcaption><b>AA-01</b> · Instagram story · forest, night · synthetic · interface removed</figcaption></figure>
+    <figure class="record"><div class="frame"><img src="media/night_desk.jpg" alt="Aleksandra in a beanie at a desk at night, screens glowing, a candle and phones on the table." loading="lazy" decoding="async"></div><figcaption><b>AA-02</b> · still · night desk · synthetic</figcaption></figure>
+    <figure class="record"><div class="frame"><img src="media/whiteboard.jpg" alt="Aleksandra leaning against a desk in front of a whiteboard, in a blazer and wide jeans." loading="lazy" decoding="async"></div><figcaption><b>AA-03</b> · still · whiteboard · synthetic</figcaption></figure>
+  </div>
+  <p class="reveal">Within about ten minutes, her first post had its first comment and its first share. Some people answered her as a person rather than as a picture.</p>
+  <p class="reveal">When she first appeared on Mount Media in November, I described her as “a feminized, AI-generated version” of myself, made “to investigate how personal experiences, memories and emotional histories can be reconstructed through generative technologies” (Mount Media 2026b).</p>
+</section>
+
+<div class="threshold" aria-hidden="true"><img src="media/lab_laptop_smile.jpg" alt="" loading="lazy"><p>Who gets to be the artist?</p></div>
+
+<section id="mirror" data-mood="stigma" aria-labelledby="mirror-h">
+  <span class="kicker">02</span>
+  <h2 id="mirror-h" data-particles><span class="ink">Correcting the mirror</span></h2>
+  <p class="reveal">Before Aleksandra, I often used my own face in my work. In March 2026, as I asked an image model for more programmer aesthetics, my face became rougher and more masculine. When I wrote “no beard”, it added one anyway (<a href="https://ingridormevik.github.io/posts/2026-03-13-me-myself-and-ai.html">Ormevik 2026a</a>). A month later I wrote that, “iteration by iteration, it quietly corrected me. Sharper jaw. Shorter hair. The softness reduced. More binary.” (<a href="https://ingridormevik.github.io/posts/2026-04-09-me-myself-and-ai-part-2-thegirlfriend.html">Ormevik 2026b</a>)</p>
+  <p class="reveal">It happened in sound as well. For <a href="https://www.youtube.com/watch?v=QapOzPoo9yg"><em>At What Cost</em></a> (10 November), six to eight generations gave me a man and a woman singing to each other. Only “lesbian woman AI” and “lesbian woman human” in the style field gave me two women (Mount Media 2026d).</p>
+  <p class="reveal">For now I call the steering back <em>corrective labour</em>, a provisional term for my own practice. I had also watched how queer influencers were treated once they became visible, and how it could reach their families. Aleksandra, a fictional and more feminine version of some parts of me, is part of how I now decide where my own face appears.</p>
+</section>
+
+<div class="threshold" aria-hidden="true"><img src="media/yt_log_out_july.jpg" alt="" loading="lazy"><p>The machine did not invent the ache. It learned how to answer from inside it.<cite>Mount Media, Log Out, 6 July 2026</cite></p></div>
+
+<section id="conversations" data-mood="intimacy" aria-labelledby="conversations-h">
+  <span class="kicker">03</span>
+  <h2 id="conversations-h" data-particles><span class="ink">Two conversations</span></h2>
+  <p class="reveal">Before Aleksandra existed I made <em>Log Out</em> (6 July 2026), a duet in which a human tries to leave and an AI voice asks her to come back.</p>
+  <div class="propositions">
+  <blockquote class="lyric reveal">Log out.
+Turn it off.
+Just stop.
+<cite>Mount Media, Log Out, 6 July 2026, from the published description (Mount Media 2026a)</cite></blockquote>
+  <p class="reveal">She knows exactly what is talking to her, and still the leaving has to be said three times. I know how Aleksandra is made, prompt by prompt, and the fiction still carries something real for me.</p>
+  <p class="prop reveal">Responsiveness is not reciprocity.</p>
+  <blockquote class="lyric reveal">The machine keeps answering.
+And sometimes responsiveness can start to feel dangerously close to reciprocity.
+<cite>Mount Media, Log Out, 6 July 2026, from the published description (Mount Media 2026a)</cite></blockquote>
+  </div>
+  <p class="reveal">I talk to conversational AI most days: in the mountains, when I write and make music, and about things as ordinary as a freezer that needed defrosting. Some of that finds its way into Aleksandra's films, where she has an AI companion of her own, the blue holographic woman at the rainy window.</p>
+  <figure class="reveal portrait">
+    <video class="loop" data-src="media/phone_flowers.mp4" poster="media/phone_flowers_poster.jpg" muted loop playsinline preload="none" width="360" height="640" aria-label="Aleksandra at a candlelit desk by a rainy window, smiling at her phone; a laptop beside her shows a drawing of flowers. A short silent loop."></video>
+    <figcaption>AA-05 · video loop · night, phone and flowers · synthetic</figcaption>
+  </figure>
+  <p class="reveal">Mine happened, and hers are performed. I keep them apart, and her scenes are not evidence of what conversational AI does to anyone, me included.</p>
+</section>
+
+<section id="listening" data-mood="community" aria-labelledby="listening-h">
+  <span class="kicker">04</span>
+  <h2 id="listening-h" data-particles><span class="ink">Who is listening?</span></h2>
+  <p class="reveal">On Mount Media's YouTube channel, where her songs and films also appear, people were searching for exactly what she is.</p>
+  <figure class="bars terms reveal" aria-labelledby="terms-cap">
+    <ol>
+      <li class="her" title="lesbian ai: 5.0 percent of plays from YouTube search"><span class="name">“lesbian ai”</span><span class="track"><span class="bar" style="width:84%"></span><span class="val">5.0&nbsp;%</span></span></li>
+      <li class="her" title="ai lesbian: 3.1 percent"><span class="name">“ai lesbian”</span><span class="track"><span class="bar" style="width:52%"></span><span class="val">3.1&nbsp;%</span></span></li>
+      <li title="nøkken: 3.1 percent"><span class="name">“nøkken”</span><span class="track"><span class="bar" style="width:52%"></span><span class="val">3.1&nbsp;%</span></span></li>
+    </ol>
+    <figcaption id="terms-cap">What people typed before they arrived: share of plays that came from YouTube search, by term. Mount Media on YouTube, 28 days to about 5 December 2026. The terms do not say which videos people then watched, or who they were.</figcaption>
+  </figure>
+  <p class="reveal"><em>Dating in 2026</em>, a 50-second Short in which she presents Hagen, had 104 plays by 9 December. YouTube estimates about seven people behind them. Perhaps a few came back to her more than once, but the numbers are counted in different ways, so for now that stays a question.</p>
+  <figure class="reveal portrait">
+    <video class="loop" data-src="media/dating_2026_silent.mp4" poster="media/dating_2026_poster.jpg" muted loop playsinline preload="none" width="512" height="910" aria-label="Dating in 2026: Aleksandra in a beanie walking a wet mountain trail between pines, touching moss, then at a desk by a rainy window with a glowing screen; the line 'Without hurting each other in the process.' A silent loop."></video>
+    <figcaption>AA-09 · <em>Dating in 2026</em> · Short, 50 s, Mount Media on YouTube, 30 Nov 2026 · synthetic · shown here without its sound</figcaption>
+  </figure>
+  <figure class="bars " aria-labelledby="bars-cap">
+    <ol>
+      <li title="Hagen: Storm Over the Seven Mountains, 115 plays"><span class="name">Hagen, the storm film</span><span class="track"><span class="bar" style="width:100%"></span><span class="val">115</span></span></li>
+      <li title="Agathe Backer Grøndahl reinterpretation, 86 plays"><span class="name">Agathe Backer Grøndahl</span><span class="track"><span class="bar" style="width:74.8%"></span><span class="val">86</span></span></li>
+      <li class="her" title="Dating in 2026, Aleksandra A.I., 78 plays"><span class="name"><em>Dating in 2026</em>, Aleksandra</span><span class="track"><span class="bar" style="width:67.8%"></span><span class="val">78</span></span></li>
+      <li title="Roots of Hagen, 59 plays"><span class="name">Roots of Hagen</span><span class="track"><span class="bar" style="width:51.3%"></span><span class="val">59</span></span></li>
+      <li class="her" title="Log Out, with Aleksandra's name in the title, 42 plays"><span class="name"><em>Log Out</em>, with her name</span><span class="track"><span class="bar" style="width:36.5%"></span><span class="val">42</span></span></li>
+    </ol>
+    <figcaption id="bars-cap">Plays among the channel's regular viewers, Mount Media on YouTube, 28 days to 4 December 2026. Bright bars carry Aleksandra's name. YouTube counted six regular viewers in that period, so these are a few people returning, not a crowd.</figcaption>
+  </figure>
+  
+  <p class="reveal">When I began experimenting with synthetic media, reaching audiences in Russia was not part of my original intention. However, when I discovered through Mount Media's audience analytics that 2% of the channel's viewers were located in Russia, I began considering the potential of synthetic media as a space for queer visibility across geographical and cultural boundaries.</p>
+  <figure class="wide reveal">
+    <canvas class="geo" aria-label="Map of threads from Bergen to Norway (20 percent), Germany (3 percent) and Russia (2 percent) of Mount Media's YouTube viewers, early December 2026. The remaining 75 percent is not itemised and is shown as a faint field."></canvas>
+    <ul class="geo-list" aria-label="Figures shown in the map"></ul>
+    <figcaption>Mount Media on YouTube: share of viewers by country, as shown in the channel's analytics in early December 2026 (period not shown; 19, 3 and 2 percent on 26 October). Aggregated figures only. No Instagram geography has been captured for Aleksandra.</figcaption>
+  </figure>
+  <p class="reveal">This observation has since influenced my creative direction. Through Aleksandra A.I., music and audiovisual storytelling, I want to explore whether synthetic queer representation can reach audiences in environments where access to LGBTQ+ cultural expression may be restricted.</p>
+  <p class="open-q reveal">Could synthetic media offer another space for queer visibility?</p>
+  <p class="reveal">This remains an open research question. The geographical data establishes audience reach, but does not establish viewers' identities, motivations or access to specific content.</p>
+</section>
+
+<section id="music" data-mood="heritage" aria-labelledby="music-h">
+  <span class="kicker">05</span>
+  <h2 id="music-h" data-particles><span class="ink">Recomposing cultural memory</span></h2>
+  <p class="reveal">Long before Aleksandra, my wider Mount Media practice was reaching back, setting folklore and older songs into an electronic language: <em>Nøkken</em>, the water spirit; <em>Guten og Huldra</em>, the boy and the hidden forest woman; Ivar Medaas's <em>Knepphalling</em>; and Agathe Backer Grøndahl's <em>Ungdomssang</em>, which I found while walking up Fløyen. My first Suno version of it now opens Hagen.</p>
+  <p class="reveal">These works belong to my wider practice and are shown here as context for her. Her own connection to it runs mainly through Hagen.</p>
+  <p class="hint reveal">Each work plays from YouTube when you choose it. Nothing loads before that.</p>
+  <div class="works reveal">
+    <figure class="work"><div class="yt" data-yt="c6p3xKePXvM" data-title="Log Out"><img src="media/yt_log_out_july.jpg" alt="Cover of Log Out: a person in a beanie on a mountain above a fjord at dusk, beside a woman made of blue points of light." loading="lazy"><button type="button"><span>Log Out</span></button></div><figcaption>Log Out · AI Inner Voice Ritual · 6 July 2026 · lyric developed with ChatGPT under my direction, music generated with Suno</figcaption></figure>
+    <figure class="work"><div class="yt" data-yt="rYeiPhWBuHk" data-title="Aleksandra A.I. and Her Synthetic Lover"><img src="media/log_out_cover.jpg" alt="Cover: Aleksandra at a rainy window beside a blue holographic woman." loading="lazy"><button type="button"><span>Aleksandra A.I. &amp; Her Synthetic Lover</span></button></div><figcaption>8 November 2026 · an audiovisual exploration inspired by my song Log Out · not the same video as <em>At What Cost</em> of 10 November</figcaption></figure>
+    <figure class="work"><div class="yt" data-yt="5UKQb40x5Gs" data-title="Agathe's Song in Hagen"><img src="media/yt_agathe.jpg" alt="Cover of Agathe's Song in Hagen." loading="lazy"><button type="button"><span>Agathe's Song in Hagen</span></button></div><figcaption>Agathe Backer Grøndahl, Ungdomssang (1897) · AI-assisted instrumental reinterpretation</figcaption></figure>
+    <figure class="work"><div class="yt held" data-held-yt="o2FW8U5hU14" data-title="Nøkken"><img src="media/yt_nokken.jpg" alt="Cover of Nøkken." loading="lazy"><p class="held-note"><span>Nøkken</span><br>Playback paused while the rights to the source recording are checked.</p></div><figcaption>Nøkken · Deep Nordic House × Norwegian folk, reimagined</figcaption></figure>
+    <figure class="work"><div class="yt held" data-held-yt="WulY14sUS-0" data-title="Guten og Huldra"><img src="media/yt_guten_og_huldra.jpg" alt="Cover of Guten og Huldra." loading="lazy"><p class="held-note"><span>Guten og Huldra</span><br>Playback paused while the rights to the source recording are checked.</p></div><figcaption>Guten og Huldra · Deep Nordic House · Norwegian folk</figcaption></figure>
+    <figure class="work"><div class="yt held" data-held-yt="aLg1PXEx-eg" data-title="Knepphalling"><img src="media/yt_knepphalling.jpg" alt="Cover of Knepphalling." loading="lazy"><p class="held-note"><span>Knepphalling · Ivar Medaas</span><br>Playback paused while the rights to the source recording are checked.</p></div><figcaption>Knepphalling · after Ivar Medaas · Deep Nordic House</figcaption></figure>
+  </div>
+</section>
+
+<div class="threshold" aria-hidden="true"><img src="media/yt_guten_og_huldra.jpg" alt="" loading="lazy"><p>The model has no idea what Huldra means to anyone here.</p></div>
+
+<section id="lived" data-mood="studio" aria-labelledby="lived-h">
+  <span class="kicker">06</span>
+  <h2 id="lived-h" data-particles><span class="ink">Lived Experience as Archive</span></h2>
+  <p class="reveal">So far she presents mainly Hagen. <em>Dating in 2026</em> shows what the model gave me, and what I made of it.</p>
+  <figure class="strip reveal">
+    <img src="media/dating_generated_strip.jpg" alt="Three generated video frames: Aleksandra on the phone at a rainy window beside a blue holographic woman; Aleksandra smiling at her phone beside the hologram; a hand resting on moss on a rock in a pine forest." loading="lazy" decoding="async" width="1092" height="640">
+    <figcaption>Generated · three frames from the clips of 29 November 2026 (10, 20 and 40 s) · synthetic · no text, no edit</figcaption>
+  </figure>
+  <figure class="strip reveal">
+    <img src="media/dating_finished_strip.jpg" alt="Three frames from the finished Short: Aleksandra at the rainy window beside the hologram; Aleksandra in a forest with drifting seed heads and the text 'Without hurting each other in the process.'; a dark end card reading 'hagen. Who are you without your roots?'" loading="lazy" decoding="async" width="1092" height="640">
+    <figcaption>Finished · <em>Dating in 2026</em>, Mount Media on YouTube, 30 November 2026 · edited by me; a “CapCut AI” mark is visible in the second frame</figcaption>
+  </figure>
+  <figure class="wide relations reveal" aria-labelledby="rel-cap">
+    <div class="rel-stage">
+      <svg viewBox="0 0 600 340" aria-hidden="true" preserveAspectRatio="none">
+        <line data-a="maker" data-b="persona" x1="120" y1="80" x2="480" y2="80"/>
+        <line data-a="maker" data-b="work" x1="120" y1="80" x2="120" y2="260"/>
+        <line data-a="persona" data-b="work" x1="480" y1="80" x2="120" y2="260"/>
+        <line data-a="persona" data-b="audience" x1="480" y1="80" x2="480" y2="260"/>
+        <line data-a="work" data-b="audience" x1="120" y1="260" x2="480" y2="260"/>
+        <line data-a="systems" data-b="persona" x1="300" y1="170" x2="480" y2="80" class="faint"/>
+        <line data-a="systems" data-b="work" x1="300" y1="170" x2="120" y2="260" class="faint"/>
+      </svg>
+      <button type="button" class="node" data-node="maker" style="left:20%;top:23.5%" aria-pressed="false" data-text="Ingrid, the maker. I create and operate her, I make the work, and I state the attribution every time.">Ingrid</button>
+      <button type="button" class="node" data-node="persona" style="left:80%;top:23.5%" aria-pressed="false" data-text="Aleksandra, the persona. She exists only as images, video and captions, generated with AI under my direction.">Aleksandra</button>
+      <button type="button" class="node" data-node="work" style="left:20%;top:76.5%" aria-pressed="false" data-text="The work she presents, so far mainly Hagen, within my wider Mount Media practice.">The work</button>
+      <button type="button" class="node" data-node="audience" style="left:80%;top:76.5%" aria-pressed="false" data-text="The audience. They meet the persona first, and write to the character. I read it.">The audience</button>
+      <button type="button" class="node faint" data-node="systems" style="left:50%;top:50%" aria-pressed="false" data-text="The AI systems, in three roles. Generative AI makes her face, her video and much of the music. Platform algorithms decide who sees her. Interactive works such as Hagen respond to their visitors. None of them runs her accounts: I do.">AI systems</button>
+    </div>
+    <p class="rel-line" aria-live="polite">Choose a part to see how it is connected.</p>
+    <figcaption id="rel-cap">Who is in the room when Aleksandra presents a work.</figcaption>
+  </figure>
+  <div class="records reveal">
+    <figure class="record"><div class="frame"><img src="media/lab_laptop.jpg" alt="Aleksandra at a laptop in a hall lit purple, a projected diagram behind her." loading="lazy" decoding="async"></div><figcaption><b>AA-06</b> · still · the hall · synthetic</figcaption></figure>
+    <figure class="record"><div class="frame"><img src="media/lab_table.jpg" alt="Aleksandra arranging fruit and candles on a long table in a hall with a projected diagram on the wall." loading="lazy" decoding="async"></div><figcaption><b>AA-07</b> · still · the long table · synthetic</figcaption></figure>
+    <figure class="record"><div class="frame"><img src="media/synthetic_lover.jpg" alt="Aleksandra at a rainy window beside a blue holographic woman." loading="lazy" decoding="async"></div><figcaption><b>AA-08</b> · still · rainy window, holographic companion · synthetic</figcaption></figure>
+  </div>
+  <p class="reveal">This points towards a direction I am calling <em>Lived Experience as Archive</em>. How does something I have lived become a song, a character or a scene? What does the AI actually do in that change? And what happens when the finished work goes online and becomes a trace of its own?</p>
+  <p class="reveal">I am also curious whether research can be presented the way the works are made: letting music, lyrics, fictional characters and short films carry the ideas before anyone explains them.</p>
+  <p class="reveal attribution"><strong>Attribution.</strong> Aleksandra A.I. is a fictional persona created and operated by Ingrid Ormevik (Mount Media). Her images and video are generated with AI under my direction. Mount Media's music is generated with Suno from my concepts, briefs and lyrics or lyric direction, and selected and edited by me. Hagen is my work of electronic literature, programmed with AI coding agents.</p>
+</section>
+
+<section id="references" aria-labelledby="references-h">
+  <span class="kicker">REFERENCES</span>
+  <h2 id="references-h"><span class="ink">References</span></h2>
+  <ul class="refs">
+    <li>Bianchi, Federico, Pratyusha Kalluri, Esin Durmus, Faisal Ladhak, Myra Cheng, Debora Nozza, Tatsunori Hashimoto, Dan Jurafsky, James Zou, and Aylin Caliskan. 2023. “Easily Accessible Text-to-Image Generation Amplifies Demographic Stereotypes at Large Scale.” In <em>Proceedings of the 2023 ACM Conference on Fairness, Accountability, and Transparency</em>, 1493–1504. https://doi.org/10.1145/3593013.3594095.</li>
+    <li>Bucher, Taina. 2012. “Want to Be on the Top? Algorithmic Power and the Threat of Invisibility on Facebook.” <em>New Media &amp; Society</em> 14 (7): 1164–80. https://doi.org/10.1177/1461444812440159.</li>
+    <li>Ellis, Carolyn, Tony E. Adams, and Arthur P. Bochner. 2011. “Autoethnography: An Overview.” <em>Forum Qualitative Sozialforschung / Forum: Qualitative Social Research</em> 12 (1): Article 10. https://doi.org/10.17169/fqs-12.1.1589.</li>
+    <li>Hambro, Camilla. 2017. “‘The Intensity, the Passion Can Smoulder beneath the Surface’: Text Meets Context in Agathe Backer Grøndahl’s Romance <em>To the Queen of My Heart</em>.” <em>Studia Musicologica Norvegica</em> 43 (1): 9–30. https://doi.org/10.18261/ISSN.1504-2960-2017-01-03.</li>
+    <li>Horton, Donald, and R. Richard Wohl. 1956. “Mass Communication and Para-Social Interaction: Observations on Intimacy at a Distance.” <em>Psychiatry</em> 19 (3): 215–29. https://doi.org/10.1080/00332747.1956.11023049.</li>
+    <li>Keyes, Os. 2018. “The Misgendering Machines: Trans/HCI Implications of Automatic Gender Recognition.” <em>Proceedings of the ACM on Human-Computer Interaction</em> 2 (CSCW): 1–22. https://doi.org/10.1145/3274357.</li>
+    <li>Mount Media. 2026a. <em>Log Out | AI Inner Voice Ritual | Ethereal Nordic Forest Rave</em>. YouTube, July 6, 2026. https://www.youtube.com/watch?v=c6p3xKePXvM.</li>
+    <li>Mount Media. 2026b. <em>MOUNT MEDIA | Aleksandra A.I. &amp; Her Synthetic Lover | LOG OUT</em>. YouTube, November 8, 2026. https://www.youtube.com/watch?v=rYeiPhWBuHk.</li>
+    <li>Mount Media. 2026c. <em>Dating in 2026 | Aleksandra A.I. × Hagen #Shorts</em>. YouTube Short, November 30, 2026. https://www.youtube.com/shorts/7-NCcOiOWB0.</li>
+    <li>Mount Media. 2026d. <em>At What Cost | A Human and Her AI Girlfriend | Mount Media Research</em>. YouTube, November 10, 2026. https://www.youtube.com/watch?v=QapOzPoo9yg.</li>
+    <li>Ormevik, Ingrid. 2026a. “Me, Myself and A.I.” Blog post, March 13, 2026. https://ingridormevik.github.io/posts/2026-03-13-me-myself-and-ai.html.</li>
+    <li>Ormevik, Ingrid. 2026b. “Me, Myself and A.I, Part II: The Machine Made Me More Male.” Blog post, April 9, 2026. https://ingridormevik.github.io/posts/2026-04-09-me-myself-and-ai-part-2-thegirlfriend.html.</li>
+    <li>Rettberg, Jill Walker. 2014. <em>Seeing Ourselves Through Technology: How We Use Selfies, Blogs and Wearable Devices to See and Shape Ourselves</em>. Basingstoke: Palgrave Macmillan. https://doi.org/10.1057/9781137476661.</li>
+    <li>Scheuerman, Morgan Klaus, Jacob M. Paul, and Jed R. Brubaker. 2019. “How Computers See Gender: An Evaluation of Gender Classification in Commercial Facial Analysis Services.” <em>Proceedings of the ACM on Human-Computer Interaction</em> 3 (CSCW): 1–33. https://doi.org/10.1145/3359246.</li>
+    <li>Shelby, Renee, Shalaleh Rismani, Kathryn Henne, AJung Moon, Negar Rostamzadeh, Paul Nicholas, N’Mah Yilla-Akbari, Jess Gallegos, Andrew Smart, Emilio Garcia, and Gurleen Virk. 2023. “Sociotechnical Harms of Algorithmic Systems: Scoping a Taxonomy for Harm Reduction.” In <em>Proceedings of the 2023 AAAI/ACM Conference on AI, Ethics, and Society</em>, 723–41. https://doi.org/10.1145/3600211.3604673.</li>
+    <li>Winnicott, D. W. 1971. <em>Playing and Reality</em>. London: Tavistock Publications.</li>
+  </ul>
+</section>
+</main>
+
+<footer><p>Mount Media · Aleksandra A.I. · published 9 December 2026 · updated 10 December 2026</p></footer>
+
+<div class="controls">
+  <button type="button" data-motion-toggle aria-pressed="false" data-off="Stillness" data-on="Movement">Stillness</button>
+</div>
+
+<script>
+  document.querySelectorAll('.yt[data-yt]').forEach(box => {
+    box.querySelector('button').addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1`;
+      f.title = box.dataset.title || 'Mount Media on YouTube';
+      f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+      f.allowFullscreen = true;
+      box.replaceChildren(f);
+    });
+  });
+</script>
+<script>
+  document.querySelectorAll('figure.relations').forEach(fig => {
+    const stage = fig.querySelector('.rel-stage'), line = fig.querySelector('.rel-line');
+    stage.addEventListener('click', e => {
+      const b = e.target.closest('.node'); if (!b) return;
+      const on = b.getAttribute('aria-pressed') !== 'true';
+      stage.querySelectorAll('.node').forEach(n => n.setAttribute('aria-pressed', String(on && n === b)));
+      stage.classList.toggle('picked', on);
+      stage.querySelectorAll('line').forEach(l => l.classList.toggle('lit', on && (l.dataset.a === b.dataset.node || l.dataset.b === b.dataset.node)));
+      line.textContent = on ? b.dataset.text : 'Choose a part to see how it is connected.';
+    });
+  });
+</script>
+<script src="../shared/js/article.js" type="module"></script>
+<script src="engine.js" type="module"></script>
+<script type="module">
+  import { initArchive } from './archive.js'; initArchive();
+  import { initGeo } from './geo.js';
+  const g = document.querySelector('canvas.geo'); if (g) initGeo(g, document.querySelector('.geo-list'));
+</script>
+</body>
+</html>
