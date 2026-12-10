@@ -32,9 +32,13 @@ The coding museum uses imagined Ada Lovelace and Alan Turing conversations, labe
 
 The optional AI-assisted coding practice has separate rules from the final assessment. The current final guide says no AI in making the work unless it specifically addresses AI as part of speculative digital futures, within the scope explained by Alinta. AI must not write the text; light editing is permitted in English. The official course brief and Mitt UiB govern assessment requirements.
 
-## HAGEN proposal
+## Hagen
 
-[Read the projection proposal](https://ingridormevik.github.io/hagen-projection-7d93c6140f110b6f21a6/). The work is in development.
+Hagen, an interactive night garden and work of electronic literature, is published. It is also the entrance to this website: the homepage shows the live garden itself, running from the published work.
+
+- [Enter the garden](https://ingridormevik.github.io/hagen/HAGEN_ENGINE.html?intro=0&opening=0&restored=1&norske=39&noentrance=1)
+- [Hagen with its cinematic opening](https://ingridormevik.github.io/hagen/)
+- [The projection proposal](https://ingridormevik.github.io/hagen-projection-7d93c6140f110b6f21a6/) for Johanneskirken and Muséhagen
 
 ## Working with this repository
 
